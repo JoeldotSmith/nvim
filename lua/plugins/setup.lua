@@ -135,6 +135,8 @@ setup("mason", {
 })
 
 local mason_tools = {
+  "prettier",
+  "eslint_d",
   "csharpier",
   "roslyn",
   "netcoredbg",
@@ -163,6 +165,39 @@ vim.api.nvim_create_autocmd("UIEnter", {
 
 setup("mason-lspconfig", {
   automatic_enable = false,
+})
+
+setup("conform", {
+  formatters_by_ft = {
+    javascript = { "eslint_d", "prettier" },
+    javascriptreact = { "eslint_d", "prettier" },
+    typescript = { "eslint_d", "prettier" },
+    typescriptreact = { "eslint_d", "prettier" },
+    vue = { "eslint_d", "prettier" },
+    css = { "prettier" },
+    scss = { "prettier" },
+    less = { "prettier" },
+    html = { "prettier" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    yaml = { "prettier" },
+    markdown = { "prettier" },
+    csharp = { "csharpier" },
+  },
+  format_on_save = function(bufnr)
+    local disabled_filetypes = {
+      sql = true,
+    }
+
+    if disabled_filetypes[vim.bo[bufnr].filetype] then
+      return
+    end
+
+    return {
+      timeout_ms = 1000,
+      lsp_format = "fallback",
+    }
+  end,
 })
 
 vim.diagnostic.config({
