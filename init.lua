@@ -61,23 +61,23 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
-vim.api.nvim_create_autocmd("ColorScheme", {
-  callback = function()
-    vim.api.nvim_set_hl(0, "Normal",      { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "NormalNC",    { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "SignColumn",  { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "StatusLine",  { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "TabLine",     { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "TabLineFill", { bg = "NONE" })
-    -- cmp window styling
-    vim.api.nvim_set_hl(0, "CmpNormal",    { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "CmpBorder",    { fg = "#4BC3B1" })
-    vim.api.nvim_set_hl(0, "CmpSel",       { bg = "#2a3f5f", bold = true })
-    vim.api.nvim_set_hl(0, "CmpDocNormal", { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "CmpDocBorder", { fg = "#4BC3B1" })
-  end,
-})
+-- vim.api.nvim_create_autocmd("ColorScheme", {
+--   callback = function()
+--     vim.api.nvim_set_hl(0, "Normal",      { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "NormalNC",    { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "SignColumn",  { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "StatusLine",  { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "TabLine",     { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "TabLineFill", { bg = "NONE" })
+--     -- cmp window styling
+--     vim.api.nvim_set_hl(0, "CmpNormal",    { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "CmpBorder",    { fg = "#4BC3B1" })
+--     vim.api.nvim_set_hl(0, "CmpSel",       { bg = "#2a3f5f", bold = true })
+--     vim.api.nvim_set_hl(0, "CmpDocNormal", { bg = "NONE" })
+--     vim.api.nvim_set_hl(0, "CmpDocBorder", { fg = "#4BC3B1" })
+--   end,
+-- })
 
 require("plugins.add")
 require("plugins.setup")

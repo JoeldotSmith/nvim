@@ -27,7 +27,7 @@ local function floating_terminal(cmd, title, cwd)
 
   Snacks.terminal.open(cmd, {
     cwd = cwd or root(),
-    border = "rounded",
+    border = "single",
     title = title,
     title_pos = "center",
   })
@@ -42,6 +42,7 @@ local function lazygit(cwd)
   Snacks.lazygit({ cwd = cwd or root() })
 end
 
+vim.api.nvim_create_user_command("Wa", "wa", {})
 
 -- Editing
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>write<cr><esc>", { desc = "Save File" })
@@ -242,4 +243,3 @@ vim.api.nvim_create_autocmd("LspAttach", {
     lspmap("<leader>ca", vim.lsp.buf.code_action, "Code Action")
   end,
 })
-

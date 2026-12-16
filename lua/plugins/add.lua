@@ -18,8 +18,10 @@ vim.pack.add({
   repo("nvim-neotest/nvim-nio"),
   repo("MunifTanjim/nui.nvim"),
   repo("nvim-tree/nvim-web-devicons"),
+  repo("nvim-tree/nvim-tree.lua"),
   repo("shortcuts/no-neck-pain.nvim"),
 
+  repo("diegoulloao/neofusion.nvim"),
   repo("EdenEast/nightfox.nvim"),
   repo("folke/snacks.nvim"),
   repo("sphamba/smear-cursor.nvim"),
@@ -50,7 +52,6 @@ vim.pack.add({
   repo("hrsh7th/cmp-path"),
   repo("supermaven-inc/supermaven-nvim"),
 
-
   repo("olimorris/codecompanion.nvim"),
   repo("HakonHarnes/img-clip.nvim"),
   repo("MeanderingProgrammer/render-markdown.nvim"),
@@ -59,4 +60,3 @@ vim.pack.add({
   confirm = #vim.api.nvim_list_uis() > 0,
   load = true,
 })
-

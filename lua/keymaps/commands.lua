@@ -1,5 +1,13 @@
 vim.api.nvim_create_user_command("VimPackClean", function()
-  local inactive = vim.iter(vim.pack.get()):filter(function(x) return not x.active end):map(function(x) return x.spec.name end):totable()
+  local inactive = vim
+      .iter(vim.pack.get())
+      :filter(function(x)
+        return not x.active
+      end)
+      :map(function(x)
+        return x.spec.name
+      end)
+      :totable()
   if #inactive > 0 then
     vim.pack.del(inactive)
     print("Cleaned: " .. table.concat(inactive, ", "))
@@ -19,17 +27,16 @@ vim.api.nvim_create_user_command("RunProject", function(opts)
 
   vim.cmd("tabnew")
 
-  vim.cmd("terminal cd $(ls -d */ | grep -iE '^enco.*backend' | grep -ivE 'mini') && dotnet watch")
+  vim.cmd("terminal cd $(ls -d */ | grep -iE '^enco.*backend' | grep -ivE 'mini|test') && dotnet watch")
   vim.cmd("vsplit")
 
   if ami == "ami" then
-    vim.cmd("terminal ./msql_connect.sh")
+    vim.cmd("terminal ./msql_connect2.sh")
     vim.cmd("split")
   end
 
   vim.cmd("terminal cd $(ls -d */ | grep -iE '^enco.*frontend' | grep -ivE 'mini') && npm run dev")
 end, { nargs = "?" })
-
 
 vim.api.nvim_create_user_command("SwitchGit", function()
   local cwd = vim.fn.getcwd()
@@ -101,13 +108,13 @@ vim.api.nvim_create_user_command("AmiRhMigration", function(opts)
   vim.cmd("vsplit")
   vim.cmd(
     "terminal "
-      .. "/usr/local/share/dotnet/dotnet ef migrations add "
-      .. "--project Enco.RoyHillAMI.Backend/Enco.RoyHillAMI.Backend.csproj "
-      .. "--startup-project Enco.RoyHillAMI.Backend/Enco.RoyHillAMI.Backend.csproj "
-      .. "--context Enco.RoyHillAMI.Backend.Db.AppDbContext "
-      .. "--configuration Debug "
-      .. migrationName
-      .. " --output-dir Migrations"
+    .. "/usr/local/share/dotnet/dotnet ef migrations add "
+    .. "--project Enco.RoyHillAMI.Backend/Enco.RoyHillAMI.Backend.csproj "
+    .. "--startup-project Enco.RoyHillAMI.Backend/Enco.RoyHillAMI.Backend.csproj "
+    .. "--context Enco.RoyHillAMI.Backend.Db.AppDbContext "
+    .. "--configuration Debug "
+    .. migrationName
+    .. " --output-dir Migrations"
   )
 end, { nargs = 1 })
 
@@ -121,12 +128,12 @@ vim.api.nvim_create_user_command("AmiMigration", function(opts)
   vim.cmd("vsplit")
   vim.cmd(
     "terminal "
-      .. "/usr/local/share/dotnet/dotnet ef migrations add "
-      .. "--project Enco.AMI.RS.Data/Enco.AMI.RS.Data.csproj "
-      .. "--startup-project Enco.AMI.RS.FMG.Backend/Enco.AMI.RS.FMG.Backend.csproj "
-      .. "--context Enco.AMI.RS.Data.AppDbContext "
-      .. "--configuration Debug "
-      .. migrationName
-      .. " --output-dir Migrations"
+    .. "/usr/local/share/dotnet/dotnet ef migrations add "
+    .. "--project Enco.AMI.RS.Data/Enco.AMI.RS.Data.csproj "
+    .. "--startup-project Enco.AMI.RS.FMG.Backend/Enco.AMI.RS.FMG.Backend.csproj "
+    .. "--context Enco.AMI.RS.Data.AppDbContext "
+    .. "--configuration Debug "
+    .. migrationName
+    .. " --output-dir Migrations"
   )
 end, { nargs = 1 })

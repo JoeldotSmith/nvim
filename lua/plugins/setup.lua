@@ -29,24 +29,81 @@ setup("nvim-ts-autotag")
 setup("ts_context_commentstring")
 setup("smear_cursor")
 setup("supermaven-nvim")
-setup("render-markdown")
+setup("render-markdown", {
+  file_types = { "markdown", "codecompanion" },
+})
 setup("no-neck-pain", {
-    buffers = {
-        right = {
-            enabled = false,
-        },
+  buffers = {
+    right = {
+      enabled = false,
     },
+  },
 })
 
 setup("img-clip", {
-    filetypes = {
-      codecompanion = {
-        prompt_for_file_name = false,
-        template = "[Image]($FILE_PATH)",
-        use_absolute_path = true,
+  filetypes = {
+    codecompanion = {
+      prompt_for_file_name = false,
+      template = "[Image]($FILE_PATH)",
+      use_absolute_path = true,
+    },
+  },
+})
+
+setup("nvim-tree", {
+  view = {
+    width = 38,
+  },
+  renderer = {
+    root_folder_label = false, -- hide root directory at the top
+    indent_markers = {
+      enable = enable,         -- folder level guide
+      icons = {
+        corner = "└",
+        edge = "│",
+        item = "│",
+        bottom = "─",
+        none = " ",
       },
-    }
-  })
+    },
+    icons = {
+      glyphs = {
+        folder = {
+          default = "",
+          open = "",
+          empty = "",
+          empty_open = "",
+        },
+        git = {
+          unstaged = "",
+          staged = "",
+          unmerged = "",
+          renamed = "➜",
+          untracked = "★",
+          deleted = "",
+          ignored = "◌",
+        },
+      },
+    },
+  },
+  actions = {
+    open_file = {
+      quit_on_open = true,
+      window_picker = {
+        enable = false,
+      },
+    },
+  },
+  update_focused_file = {
+    enable = true,
+    update_root = true,
+  },
+  filters = {
+    dotfiles = false,
+  },
+  sync_root_with_cwd = true,
+  respect_buf_cwd = true,
+})
 
 setup("snacks", {
   picker = { enabled = true },
@@ -58,11 +115,11 @@ setup("snacks", {
     enabled = true,
     preset = {
       keys = {
-        { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-        { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+        { icon = " ", key = "n", desc = "New File",        action = ":ene | startinsert" },
+        { icon = " ", key = "r", desc = "Recent Files",    action = ":lua Snacks.dashboard.pick('oldfiles')" },
         { icon = " ", key = "s", desc = "Restore Session", action = ":lua require('persistence').load()" },
-        { icon = " ", key = "u", desc = "Update Plugins", action = ":lua vim.pack.update()" },
-        { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+        { icon = " ", key = "u", desc = "Update Plugins",  action = ":lua vim.pack.update()" },
+        { icon = " ", key = "q", desc = "Quit",            action = ":qa" },
       },
       header = [[
  .          .
@@ -81,11 +138,10 @@ setup("snacks", {
     },
     sections = {
       { section = "header" },
-      { section = "keys", gap = 1, padding = 1 },
+      { section = "keys",  gap = 1, padding = 1 },
     },
   },
 })
-
 
 setup("nvim-treesitter.configs", {
   ensure_installed = {
@@ -169,11 +225,11 @@ setup("mason-lspconfig", {
 
 setup("conform", {
   formatters_by_ft = {
-    javascript = { "eslint_d", "prettier" },
-    javascriptreact = { "eslint_d", "prettier" },
-    typescript = { "eslint_d", "prettier" },
-    typescriptreact = { "eslint_d", "prettier" },
-    vue = { "eslint_d", "prettier" },
+    javascript = { "prettier" },
+    javascriptreact = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
+    vue = { "prettier" },
     css = { "prettier" },
     scss = { "prettier" },
     less = { "prettier" },
@@ -184,7 +240,37 @@ setup("conform", {
     markdown = { "prettier" },
     csharp = { "csharpier" },
   },
+  format_after_save = function(bufnr)
+    local async_filetypes = {
+      javascript = true,
+      javascriptreact = true,
+      typescript = true,
+      typescriptreact = true,
+      vue = true,
+    }
+
+    if not async_filetypes[vim.bo[bufnr].filetype] then
+      return
+    end
+
+    return {
+      timeout_ms = 1000,
+      lsp_format = "fallback",
+    }
+  end,
   format_on_save = function(bufnr)
+    local async_filetypes = {
+      javascript = true,
+      javascriptreact = true,
+      typescript = true,
+      typescriptreact = true,
+      vue = true,
+    }
+
+    if async_filetypes[vim.bo[bufnr].filetype] then
+      return
+    end
+
     local disabled_filetypes = {
       sql = true,
     }
@@ -207,7 +293,7 @@ vim.diagnostic.config({
 })
 
 local default_publish_diagnostics = vim.lsp.handlers["textDocument/publishDiagnostics"]
-  or vim.lsp.diagnostic.on_publish_diagnostics
+    or vim.lsp.diagnostic.on_publish_diagnostics
 
 vim.lsp.handlers["textDocument/publishDiagnostics"] = function(err, result, ctx, config)
   local client = vim.lsp.get_client_by_id(ctx.client_id)
@@ -280,7 +366,7 @@ local function setup_lsp()
           {
             name = "@vue/typescript-plugin",
             location = vim.fn.stdpath("data")
-              .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+                .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
             languages = { "vue" },
           },
         },
@@ -322,25 +408,42 @@ end
 
 setup_lsp()
 
-
 local cmp_ok, cmp = pcall(require, "cmp")
 if cmp_ok then
   local kind_icons = {
-    Text = "󰉿", Method = "󰆧", Function = "󰊕", Constructor = "",
-    Field = "󰜢", Variable = "󰀫", Class = "󰠱", Interface = "",
-    Module = "", Property = "󰜢", Unit = "󱉸", Value = "󰎠",
-    Enum = "", Keyword = "󰌋", Snippet = "", Color = "󰏘",
-    File = "󰈙", Reference = "󰈇", Folder = "󰉋", EnumMember = "",
-    Constant = "󰏿", Struct = "󰙅", Event = "", Operator = "󰆕",
+    Text = "󰉿",
+    Method = "󰆧",
+    Function = "󰊕",
+    Constructor = "",
+    Field = "󰜢",
+    Variable = "󰀫",
+    Class = "󰠱",
+    Interface = "",
+    Module = "",
+    Property = "󰜢",
+    Unit = "󱉸",
+    Value = "󰎠",
+    Enum = "",
+    Keyword = "󰌋",
+    Snippet = "",
+    Color = "󰏘",
+    File = "󰈙",
+    Reference = "󰈇",
+    Folder = "󰉋",
+    EnumMember = "",
+    Constant = "󰏿",
+    Struct = "󰙅",
+    Event = "",
+    Operator = "󰆕",
     TypeParameter = "󰊄",
   }
 
   local source_labels = {
-    nvim_lsp    = "[LSP]",
-    supermaven  = "[AI]",
-    buffer      = "[Buf]",
-    path        = "[Path]",
-    luasnip     = "[Snip]",
+    nvim_lsp = "[LSP]",
+    supermaven = "[AI]",
+    buffer = "[Buf]",
+    path = "[Path]",
+    luasnip = "[Snip]",
   }
 
   cmp.setup({
@@ -373,19 +476,19 @@ if cmp_ok then
         local icon = kind_icons[item.kind] or "?"
         item.kind = " " .. icon .. " "
         item.menu = (source_labels[entry.source.name] or "")
-        item.abbr = item.abbr:sub(1, 40)  -- truncate long completions
+        item.abbr = item.abbr:sub(1, 40) -- truncate long completions
         return item
       end,
     },
 
     mapping = cmp.mapping.preset.insert({
       ["<C-Space>"] = cmp.mapping.complete(),
-      ["<C-e>"]     = cmp.mapping.abort(),
-      ["<CR>"]      = cmp.mapping.confirm({ select = true }),
-      ["<Tab>"]     = cmp.mapping.select_next_item(),
-      ["<S-Tab>"]   = cmp.mapping.select_prev_item(),
-      ["<C-d>"]     = cmp.mapping.scroll_docs(4),
-      ["<C-u>"]     = cmp.mapping.scroll_docs(-4),
+      ["<C-e>"] = cmp.mapping.abort(),
+      ["<CR>"] = cmp.mapping.confirm({ select = true }),
+      ["<Tab>"] = cmp.mapping.select_next_item(),
+      ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+      ["<C-d>"] = cmp.mapping.scroll_docs(4),
+      ["<C-u>"] = cmp.mapping.scroll_docs(-4),
     }),
 
     sources = cmp.config.sources({
@@ -408,6 +511,7 @@ if codecompanion_ok then
     interactions = {
       chat = {
         adapter = "codex",
+        model = "GPT-6.1-Sol",
         slash_commands = {
           ["image"] = {
             opts = {
@@ -436,7 +540,10 @@ if codecompanion_ok then
         codex = function()
           return require("codecompanion.adapters").extend("codex", {
             defaults = {
-              auth_method = "chatgpt",
+              auth_method = "chat-gpt",
+              session_config_options = {
+                model = "GPT-6.1-Sol",
+              },
             },
           })
         end,
